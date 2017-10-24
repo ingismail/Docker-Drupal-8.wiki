@@ -1,9 +1,5 @@
 # Docker Drupal 8 (PHP7-FPM - NGINX - MySQL - ELK) #
 
-![dockerdurpal.png](https://bitbucket.org/repo/ao4nKd/images/2379483453-dockerdurpal.png)
-
-
-
 [6 Reasons To Deploy Drupal 8 With Docker (+How To Guide)](https://blog.wodby.com/6-reasons-to-deploy-drupal-8-with-docker-how-to-guide-b2f073e61672#.p8kfbfrmy)
 
 http://fr.slideshare.net/ricardoamaro/automate-drupal-deployments-with-linux-containers-docker-and-vagrant
@@ -12,9 +8,6 @@ http://fr.slideshare.net/ricardoamaro/automate-drupal-deployments-with-linux-con
 * Docker is a solution from dotCloud, which simplifies and improves the process of creating and managing Linux containers for **Linux , MAC and Windows** hosts.
 
 * Vagrant 1.1+ lxc plugin allows it to control and provision Linux Containers as an alternative to the built in (and heavy) Vagrant VirtualBox provider for **Linux** hosts..
-
-
-
 * https://www.ostraining.com/blog/drupal/docker/
 * http://tech.osteel.me/posts/2015/12/18/from-vagrant-to-docker-how-to-use-docker-for-local-web-development.html
 * https://alankent.me/2016/04/22/vagrant-vs-docker-for-development/
@@ -91,12 +84,6 @@ docker inspect drupaldocker_storage-drupal_1 | grep IPA
                     "IPAddress": "172.21.0.6",
 ```
 
-The result is :
-
-![dockerDrupal8.png](https://bitbucket.org/repo/ao4nKd/images/874352948-dockerDrupal8.png).
-
-
-
 As someone pointed out in the comments, the docker-compose file you provided is very relevant to your question.
 
 The documentation for links in docker-compose files says
@@ -107,10 +94,6 @@ The documentation for links in docker-compose files says
 
     Containers for the linked service will be reachable at a hostname identical to the alias, or the service name if no alias was specified.
 ```
-
-
 In your case, the database container is named **db**, so resolving db host from the PHP container should point you at the MySQL container. Replacing **localhost** with **db** in your configuration file should allow the PHP container to connect to MySQL.
 
-![impek.png](https://bitbucket.org/repo/ao4nKd/images/3005164625-impek.png)
 
-![resolved.png](https://bitbucket.org/repo/ao4nKd/images/768219912-resolved.png)
